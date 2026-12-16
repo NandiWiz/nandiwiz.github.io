@@ -129,8 +129,9 @@ activeSection();
   const emptyPortrait=$('.about-placeholder').innerHTML;
   const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
   const safeLink = value => {try {const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}};
-  const imageSafe = value => typeof value==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/i.test(value);
-  const pdfSafe = value => typeof value==='string'&&/^data:application\/pdf;base64,/i.test(value);
+  const assetSafe = (value, ext) => typeof value==='string' && /^[a-zA-Z0-9_][a-zA-Z0-9_ ./-]*$/.test(value) && !value.includes('..') && !value.includes('//') && ext.test(value);
+  const imageSafe = value => (typeof value==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/i.test(value)) || assetSafe(value,/\.(png|jpe?g|webp|gif)$/i);
+  const pdfSafe = value => (typeof value==='string'&&/^data:application\/pdf;base64,/i.test(value)) || assetSafe(value,/\.pdf$/i);
   function emailLink(value){return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value)?'mailto:'+value:null}
   function fillText(q,value,placeholder){$(q).textContent=value?.trim()||placeholder;}
   function render(){
@@ -179,13 +180,13 @@ activeSection();
     $('.contact-inner p').textContent=populated?'Connect using the links here.':'Contact information to be added.';
   }
   function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
-  function downloadData(item){const bytes=Uint8Array.from(atob(item.url.split(',')[1]),c=>c.charCodeAt(0));downloadBlob(new Blob([bytes],{type:'application/pdf'}),item.name||'Resume.pdf')}
+  function downloadData(item){if(assetSafe(item.url,/\.pdf$/i)){const a=el('a');a.href=item.url;a.download=item.name||'Resume.pdf';document.body.append(a);a.click();a.remove();return}const bytes=Uint8Array.from(atob(item.url.split(',')[1]),c=>c.charCodeAt(0));downloadBlob(new Blob([bytes],{type:'application/pdf'}),item.name||'Resume.pdf')}
 
 render();
-fetch('https://abhijoy-nandi.oakenpeony64.chatgpt.site/api/public-portfolio',{credentials:'omit',cache:'no-store'})
+fetch('./portfolio.json',{credentials:'omit',cache:'no-store'})
   .then(res=>{if(!res.ok)throw Error('Unavailable');return res.json()})
   .then(remote=>{data=normalize(remote);render()})
-  .catch(()=>{const note=document.createElement('p');note.textContent='Portfolio updates are temporarily unavailable. Please try again later.';note.style.cssText='text-align:center;padding:12px 20px;margin:0;background:#fff1e4;color:#70421e';document.querySelector('main').prepend(note)});
+  .catch(()=>{const note=document.createElement('p');note.textContent='Portfolio details are temporarily unavailable. Please try again later.';note.style.cssText='text-align:center;padding:12px 20px;margin:0;background:#fff1e4;color:#70421e';document.querySelector('main').prepend(note)});
 })();
 </script>
 </body>
