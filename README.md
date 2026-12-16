@@ -13,9 +13,9 @@ This site is hosted entirely on GitHub Pages. It does not depend on an external 
 
 Only the repository owner and authorized collaborators can change these files. Anyone can view the public website and repository source.
 
-### Home, About, and Contact
+### Home, About, Beyond Engineering, and Contact
 
-The `name`, `subtitle`, `bio`, `education`, `experience`, `skills`, and `interests` fields control the corresponding sections. The `email`, `linkedin`, and `github` fields are optional. Use only public professional information; do not upload private documents, home addresses, or private phone numbers.
+The `name`, `subtitle`, `bio`, `education`, `experience`, `skills`, and `interests` fields control the corresponding sections. Edit the `interests` field to fill the Beyond Engineering section; use `\n` for new lines. The `email`, `linkedin`, and `github` fields are optional. Use only public professional information; do not upload private documents, home addresses, or private phone numbers.
 
 ### Add a project
 
